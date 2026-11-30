@@ -1,0 +1,3 @@
+# Marimo: 日本語入力 (fcitx5)
+# Wayland の KDE では KWin が入力メソッドを起動するため GTK/QT_IM_MODULE は設定しない
+XMODIFIERS=@im=fcitx

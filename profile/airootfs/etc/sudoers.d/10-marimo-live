@@ -1,0 +1,2 @@
+# ライブ環境のみ: パスワードなしで sudo
+marimo ALL=(ALL) NOPASSWD: ALL

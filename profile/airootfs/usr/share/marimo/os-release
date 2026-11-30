@@ -1,0 +1,7 @@
+NAME="Marimo Linux"
+PRETTY_NAME="Marimo Linux"
+ID=marimo
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;95;174;69"
+LOGO=marimo-logo
