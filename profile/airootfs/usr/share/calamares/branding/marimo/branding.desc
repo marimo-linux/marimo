@@ -28,10 +28,10 @@ images:
     productWelcome: "/usr/share/pixmaps/marimo-logo.png"
 
 style:
-    SidebarBackground:        "#16332a"
-    SidebarText:              "#e6f5d8"
-    SidebarTextCurrent:       "#16332a"
-    SidebarBackgroundCurrent: "#a8dc72"
+    SidebarBackground:        "#0c1f1d"
+    SidebarText:              "#ccfbf1"
+    SidebarTextCurrent:       "#0c1f1d"
+    SidebarBackgroundCurrent: "#5eead4"
 
 slideshow:    "show.qml"
 slideshowAPI: 2

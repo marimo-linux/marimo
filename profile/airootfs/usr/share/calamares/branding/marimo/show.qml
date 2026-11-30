@@ -15,7 +15,7 @@ Presentation {
     component MarimoSlide: Slide {
         property string title
         property string body
-        Rectangle { anchors.fill: parent; color: "#f3f8ee" }
+        Rectangle { anchors.fill: parent; color: "#f0fdfa" }
         Column {
             anchors.centerIn: parent
             width: parent.width * 0.8
@@ -29,7 +29,7 @@ Presentation {
             Text {
                 text: title
                 font.pixelSize: 26; font.bold: true
-                color: "#1f5a2b"
+                color: "#0f766e"
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
@@ -37,7 +37,7 @@ Presentation {
             Text {
                 text: body
                 font.pixelSize: 16
-                color: "#33443a"
+                color: "#334155"
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
