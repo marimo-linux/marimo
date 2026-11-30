@@ -1,19 +1,20 @@
 # Marimo Linux のブランディング（OS 名・ロゴ・初回ログイン設定）
 pkgname=marimo-release
 pkgver=2026.11.30
-pkgrel=1
+pkgrel=2
 pkgdesc="Marimo Linux branding: os-release, logo and Plasma first-login setup"
 arch=('any')
 license=('MIT')
-depends=('filesystem' 'systemd' 'marimo-keyring')
+depends=('filesystem' 'systemd' 'fontconfig' 'marimo-keyring')
 makedepends=('librsvg')
 install=marimo-release.install
 source=('os-release'
         'marimo-os-release.hook'
         'marimo-logo.svg'
         'marimo-plasma-setup'
-        'marimo-plasma-setup.desktop')
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+        'marimo-plasma-setup.desktop'
+        '64-marimo-cjk-ja.conf')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 build() {
   for s in 16 22 24 32 48 64 128 256; do
@@ -31,6 +32,10 @@ package() {
   for s in 16 22 24 32 48 64 128 256; do
     install -Dm644 "logo-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/marimo-logo.png"
   done
+
+  install -Dm644 64-marimo-cjk-ja.conf "$pkgdir/usr/share/fontconfig/conf.avail/64-marimo-cjk-ja.conf"
+  install -d "$pkgdir/usr/share/fontconfig/conf.default"
+  ln -s ../conf.avail/64-marimo-cjk-ja.conf "$pkgdir/usr/share/fontconfig/conf.default/64-marimo-cjk-ja.conf"
 
   install -Dm755 marimo-plasma-setup         "$pkgdir/usr/bin/marimo-plasma-setup"
   install -Dm644 marimo-plasma-setup.desktop "$pkgdir/etc/xdg/autostart/marimo-plasma-setup.desktop"
