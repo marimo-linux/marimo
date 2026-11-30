@@ -63,7 +63,7 @@ docker run --rm \
     pacman -Sy --noconfirm --needed rclone >/dev/null
     # ISOを先に、latest.jsonを最後に置く(未完成の版を指さないように)
     rclone copyto /stage/$NAME r2:$B/iso/$VERSION/$NAME \
-      --header-upload "Content-Type: application/x-iso9660-image" --s3-chunk-size 64M --stats-one-line -P
+      --header-upload "Content-Type: application/x-iso9660-image" --s3-chunk-size 64M --stats 30s --stats-one-line --stats-log-level NOTICE
     rclone copy /stage r2:$B/iso/$VERSION --include "$NAME.sha256" --include "$NAME.sig"
     rclone copyto /stage/latest.json r2:$B/iso/latest.json \
       --header-upload "Content-Type: application/json" --header-upload "Cache-Control: max-age=300"

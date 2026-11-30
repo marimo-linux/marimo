@@ -40,7 +40,26 @@ Marimo Linuxは、Arch Linuxをベースに「インストールしてすぐ日�
 4. 画面の案内に従って、ディスクとユーザー名・パスワードを設定します
 5. 完了したら再起動し、USBメモリを抜きます
 
-> ISOイメージの配布は準備中です。今はソースからビルドしてください。
+### ダウンロード
+
+最新版の情報: https://dl.marimo.minittu.net/iso/latest.json
+
+| ファイル | URL |
+|---|---|
+| ISOイメージ | https://dl.marimo.minittu.net/iso/2026.11.30/marimo-2026.11.30-x86_64.iso |
+| SHA256チェックサム | https://dl.marimo.minittu.net/iso/2026.11.30/marimo-2026.11.30-x86_64.iso.sha256 |
+| GPG署名 | https://dl.marimo.minittu.net/iso/2026.11.30/marimo-2026.11.30-x86_64.iso.sig |
+
+ダウンロードしたISOは、書き込む前に確認してください。
+
+```sh
+sha256sum -c marimo-2026.11.30-x86_64.iso.sha256
+curl -fsSLO https://raw.githubusercontent.com/marimo-linux/marimo/master/pkgs/marimo-keyring/marimo.gpg
+gpg --import marimo.gpg
+gpg --verify marimo-2026.11.30-x86_64.iso.sig marimo-2026.11.30-x86_64.iso
+```
+
+署名鍵のフィンガープリントは `424A 3E2C 5973 4814 0377  2CF5 3C84 6F23 94D0 93C1` です。
 
 ## ソースからビルドする
 
@@ -89,6 +108,15 @@ Server = https://github.com/marimo-linux/marimo/releases/download/repo-$arch
 ./build-repo.sh marimo-release   # ビルドと署名
 ./publish-repo.sh                # 署名を検証してからReleasesに反映
 ```
+
+ISOの公開(Cloudflare R2):
+
+```sh
+./build.sh
+./publish-iso.sh   # 署名・チェックサムを付けてR2に置き、latest.jsonを更新(最新3世代を保持)
+```
+
+`publish-iso.sh` は `~/.config/marimo/r2.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`・`ISO_BASE_URL` を使います。
 
 ## ディレクトリ構成
 
