@@ -21,7 +21,6 @@ rm -f /etc/sddm.conf.d/autologin.conf \
       /root/.automated_script.sh /root/.zlogin /etc/motd \
       /usr/local/bin/choose-mirror /usr/local/bin/Installation_guide /usr/local/bin/livecd-sound
 rm -rf /etc/systemd/system/getty@tty1.service.d \
-       /etc/systemd/system/cloud-init.target.wants \
        /usr/local/share/livecd-sound \
        /etc/calamares
 for unit in choose-mirror pacman-init livecd-talk livecd-alsa-unmuter; do
