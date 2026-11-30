@@ -33,6 +33,9 @@ docker run --rm \
   -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
   archlinux:latest bash -euc '
     pacman -Syu --noconfirm --needed base-devel >/dev/null
+    # ソース取得の一時的な失敗(HTTP/2の切断など)に備えて再試行する
+    sed -i "s#https::/usr/bin/curl -qgb \"\" -fLC - --retry 3#https::/usr/bin/curl -qgb \"\" -fLC - --http1.1 --retry 5 --retry-all-errors#" /etc/makepkg.conf
+    grep -q -- "--retry-all-errors" /etc/makepkg.conf
     useradd -m builder
     echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
 
