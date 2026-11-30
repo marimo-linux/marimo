@@ -16,7 +16,7 @@ if ! GNUPGHOME="$MARIMO_GNUPGHOME" gpg --list-secret-keys "$SIGN_KEY" >/dev/null
 fi
 
 # ビルド順（依存されるものを先に）
-ALL_PKGS=(ckbcomp calamares marimo-keyring marimo-release)
+ALL_PKGS=(ckbcomp calamares marimo-keyring marimo-release marimo-update-notifier)
 PKGS=("${@:-${ALL_PKGS[@]}}")
 
 mkdir -p repo/x86_64
@@ -28,22 +28,18 @@ docker run --rm \
   -v "$PWD/repo":/repo \
   -v marimo-pacman-cache:/var/cache/pacman/pkg \
   -v "$MARIMO_GNUPGHOME":/gnupg:ro \
-  -v "$PWD/pkgs/marimo-keyring":/marimo-keyring:ro \
   -e SIGN_KEY="$SIGN_KEY" \
   -e PKGS="${PKGS[*]}" \
   -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
   archlinux:latest bash -euc '
     pacman -Syu --noconfirm --needed base-devel >/dev/null
-    # 署名済みの [marimo] パッケージを依存解決で検証できるよう鍵を登録
-    pacman-key --init >/dev/null 2>&1
-    pacman-key --add /marimo-keyring/marimo.gpg >/dev/null 2>&1
-    pacman-key --lsign-key "$SIGN_KEY" >/dev/null 2>&1
     useradd -m builder
     echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
 
-    # これまでにビルドした [marimo] パッケージを依存解決に使えるようにする
+    # ビルド済みの [marimo] を依存解決に使う(ローカルの一時利用なので署名検証なし)
     if [ -f /repo/x86_64/marimo.db.tar.gz ]; then
-      printf "\n[marimo]\nSigLevel = Optional TrustAll\nServer = file:///repo/\$arch\n" >> /etc/pacman.conf
+      printf "\n[marimo]\nSigLevel = Never\nServer = file:///repo/\$arch\n" >> /etc/pacman.conf
+      pacman -Sy >/dev/null
     fi
 
     for p in $PKGS; do
@@ -58,7 +54,7 @@ docker run --rm \
       done
       # 次のパッケージの依存解決用にリポジトリを登録・更新
       grep -q "^\[marimo\]" /etc/pacman.conf || \
-        printf "\n[marimo]\nSigLevel = Optional TrustAll\nServer = file:///repo/\$arch\n" >> /etc/pacman.conf
+        printf "\n[marimo]\nSigLevel = Never\nServer = file:///repo/\$arch\n" >> /etc/pacman.conf
       pacman -Sy >/dev/null
     done
 
