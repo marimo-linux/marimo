@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Marimo Linux をインストール
+Name[en]=Install Marimo Linux
+Comment=Marimo Linux をコンピューターにインストールします
+Exec=sudo -E /usr/bin/calamares
+Icon=marimo-logo
+Terminal=false
+Categories=Qt;System;
+Keywords=calamares;install;installer;インストール;

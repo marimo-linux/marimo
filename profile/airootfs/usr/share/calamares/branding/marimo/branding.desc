@@ -1,0 +1,37 @@
+---
+componentName:  marimo
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 960px,640px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "Marimo Linux"
+    shortProductName:    "Marimo"
+    version:             "rolling"
+    shortVersion:        "rolling"
+    versionedName:       "Marimo Linux"
+    shortVersionedName:  "Marimo"
+    bootloaderEntryName: "Marimo"
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+
+images:
+    productLogo:    "/usr/share/pixmaps/marimo-logo.png"
+    productIcon:    "/usr/share/pixmaps/marimo-logo.png"
+    productWelcome: "/usr/share/pixmaps/marimo-logo.png"
+
+style:
+    SidebarBackground:        "#16332a"
+    SidebarText:              "#e6f5d8"
+    SidebarTextCurrent:       "#16332a"
+    SidebarBackgroundCurrent: "#a8dc72"
+
+slideshow:    "show.qml"
+slideshowAPI: 2

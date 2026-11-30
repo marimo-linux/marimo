@@ -1,0 +1,16 @@
+# Based on the AUR package "ckbcomp"
+pkgname=ckbcomp
+pkgver=1.249
+pkgrel=1
+pkgdesc="Compile a XKB keyboard description to a keymap suitable for loadkeys or kbdcontrol"
+url="https://salsa.debian.org/installer-team/console-setup"
+license=('GPL-2.0-or-later')
+arch=('any')
+depends=('perl')
+source=("console-setup-$pkgver.tar.gz::$url/-/archive/$pkgver/console-setup-$pkgver.tar.gz")
+sha256sums=('15570cf19f6251da4c7e0a25745da7b8a7ab27092484ba166039d5da2b06c093')
+
+package() {
+  cd "console-setup-$pkgver"
+  install -Dm755 Keyboard/ckbcomp -t "$pkgdir/usr/bin/"
+}

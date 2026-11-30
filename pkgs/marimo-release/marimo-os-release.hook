@@ -1,0 +1,11 @@
+# filesystem パッケージの更新で /usr/lib/os-release が Arch に戻るのを防ぐ
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+
+[Action]
+Description = Applying Marimo Linux os-release...
+When = PostTransaction
+Exec = /usr/bin/install -m644 /usr/share/marimo/os-release /usr/lib/os-release

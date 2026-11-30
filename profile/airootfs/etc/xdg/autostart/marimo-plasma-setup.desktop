@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Marimo Plasma Setup
-Exec=/usr/local/bin/marimo-plasma-setup
-OnlyShowIn=KDE;
-NoDisplay=true
-X-KDE-autostart-phase=2

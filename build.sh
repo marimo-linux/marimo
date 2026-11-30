@@ -6,11 +6,13 @@ cd "$(dirname "$0")"
 
 OUT_DIR="${OUT_DIR:-$PWD/out}"
 WORK_DIR="${WORK_DIR:-/tmp/marimo-work}"   # コンテナ内（tmpfs ではない）
+[ -f repo/x86_64/marimo.db.tar.gz ] || { echo "repo/ がありません。先に ./build-repo.sh を実行してください" >&2; exit 1; }
 mkdir -p "$OUT_DIR"
 
 docker run --rm --privileged \
   -v "$PWD/profile":/profile:ro \
   -v "$OUT_DIR":/out \
+  -v "$PWD/repo":/repo:ro \
   -v marimo-pacman-cache:/var/cache/pacman/pkg \
   archlinux:latest bash -euc "
     pacman -Syu --noconfirm --needed archiso

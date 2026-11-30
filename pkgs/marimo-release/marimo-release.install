@@ -1,0 +1,8 @@
+post_install() {
+  install -m644 /usr/share/marimo/os-release /usr/lib/os-release
+}
+
+post_upgrade() {
+  post_install
+}
+

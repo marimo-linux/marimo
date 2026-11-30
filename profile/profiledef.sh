@@ -22,9 +22,10 @@ file_permissions=(
   ["/usr/local/bin/choose-mirror"]="0:0:755"
   ["/usr/local/bin/Installation_guide"]="0:0:755"
   ["/usr/local/bin/livecd-sound"]="0:0:755"
-  ["/usr/local/bin/marimo-plasma-setup"]="0:0:755"
+  ["/usr/local/lib/marimo-installer/postinstall.sh"]="0:0:755"
   ["/etc/sudoers.d"]="0:0:750"
   ["/etc/sudoers.d/10-marimo-live"]="0:0:440"
   ["/etc/gshadow"]="0:0:400"
   ["/home/marimo"]="1000:1000:750"
+  ["/home/marimo/デスクトップ/marimo-install.desktop"]="1000:1000:755"
 )

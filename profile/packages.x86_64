@@ -158,3 +158,8 @@ fcitx5-mozc
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
+
+# ===== Marimo: インストーラ / ブランディング ([marimo] リポジトリ) =====
+marimo-release
+calamares
+os-prober
