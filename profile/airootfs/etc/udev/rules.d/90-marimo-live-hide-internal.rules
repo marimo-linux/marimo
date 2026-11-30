@@ -1,0 +1,2 @@
+# ライブ環境のみ: インストール中に内蔵ディスクの通知が出ないよう、udisksから隠す
+SUBSYSTEM=="block", ATTRS{removable}=="0", ENV{UDISKS_IGNORE}="1"

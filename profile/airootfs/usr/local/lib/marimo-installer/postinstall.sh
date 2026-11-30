@@ -10,6 +10,7 @@ rm -f /etc/sddm.conf.d/autologin.conf \
       /etc/sudoers.d/10-marimo-live \
       /etc/polkit-1/rules.d/49-marimo-live.rules \
       /etc/tmpfiles.d/marimo-live.conf \
+      /etc/udev/rules.d/90-marimo-live-hide-internal.rules \
       /etc/mkinitcpio.conf.d/archiso.conf \
       /etc/systemd/system/etc-pacman.d-gnupg.mount \
       /etc/systemd/journald.conf.d/volatile-storage.conf \
