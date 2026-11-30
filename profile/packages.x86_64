@@ -86,6 +86,7 @@ tpm2-tss
 udftools
 usb_modeswitch
 usbmuxd
+pciutils
 usbutils
 virtualbox-guest-utils-nox
 wireless-regdb
