@@ -1,0 +1,8 @@
+[Unit]
+Description=Marimo Linux update check
+ConditionPathExists=!/run/archiso
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/marimo-update-check
+TimeoutStartSec=infinity

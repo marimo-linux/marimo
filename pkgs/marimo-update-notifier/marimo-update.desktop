@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=System Update
+Name[ja]=システムを更新
+Comment=Update all installed packages
+Comment[ja]=インストール済みのパッケージをすべて更新します
+Exec=konsole -e /usr/bin/marimo-update
+Icon=system-software-update
+Categories=System;Settings;
+Keywords=update;upgrade;pacman;アップデート;更新;

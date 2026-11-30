@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for Marimo Linux updates periodically
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=6h
+
+[Install]
+WantedBy=timers.target

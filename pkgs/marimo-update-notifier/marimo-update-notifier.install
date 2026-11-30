@@ -1,0 +1,7 @@
+post_install() {
+  systemctl --global enable marimo-update-check.timer >/dev/null 2>&1 || true
+}
+
+pre_remove() {
+  systemctl --global disable marimo-update-check.timer >/dev/null 2>&1 || true
+}

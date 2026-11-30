@@ -1,0 +1,19 @@
+#!/bin/bash
+# システム全体を更新する(ターミナルで実行)
+echo "システムを更新します。パスワードを入力してください。"
+echo
+sudo pacman -Syu
+status=$?
+if command -v flatpak >/dev/null; then
+  echo
+  echo "Flatpakアプリを更新します。"
+  flatpak update -y
+fi
+echo
+if [ $status -eq 0 ]; then
+  rm -f "${XDG_STATE_HOME:-$HOME/.local/state}/marimo-update/notified"
+  echo "更新が完了しました。"
+else
+  echo "更新できませんでした(終了コード: $status)。"
+fi
+read -rp "Enterキーを押すと閉じます" _

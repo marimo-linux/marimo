@@ -162,5 +162,7 @@ noto-fonts-emoji
 # ===== Marimo: インストーラ / ブランディング ([marimo] リポジトリ) =====
 marimo-keyring
 marimo-release
+marimo-update-notifier
+flatpak
 calamares
 os-prober

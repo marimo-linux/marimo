@@ -1,0 +1,21 @@
+#!/bin/bash
+# 更新があればデスクトップ通知を出す
+[ -d /run/archiso ] && exit 0
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/marimo-update"
+mkdir -p "$state"
+
+n=$(checkupdates 2>/dev/null | wc -l)
+if [ "$n" -eq 0 ]; then
+  rm -f "$state/notified"
+  exit 0
+fi
+# 同じ件数ならもう一度は通知しない
+[ "$(cat "$state/notified" 2>/dev/null)" = "$n" ] && exit 0
+echo "$n" > "$state/notified"
+
+action=$(notify-send -a "Marimo Linux" -i system-software-update -w -t 0 \
+  -A "update=今すぐ更新" \
+  "アップデートがあります" "${n}件のパッケージを更新できます。")
+[ "$action" = update ] && exec konsole -e /usr/bin/marimo-update
+exit 0
