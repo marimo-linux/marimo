@@ -3,3 +3,7 @@ repo/
 pkgs/*/src/
 pkgs/*/pkg/
 pkgs/*/*.pkg.tar.zst
+
+# R2の認証情報(公開しない)
+r2.env
+*.env
