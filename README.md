@@ -18,6 +18,9 @@ Marimo Linuxは、Arch Linuxをベースに「インストールしてすぐ日�
 - **日本語入力をプリインストール**: fcitx5 + Mozcで、インストール直後から日本語を入力できる
 - **KDE Plasmaデスクトップ**: Wayland、Noto CJKフォント、Firefox(日本語版)を同梱
 - **グラフィカルインストーラー**: Calamaresで、ディスクの選択とユーザー作成だけでインストールできる(UEFI・BIOSの両方に対応)
+- **アップデートのお知らせ**: 更新があるとデスクトップに通知が出て、ボタン1つで更新できる(メニューの「システムを更新」からも実行可能)
+- **日本のミラーを優先**: パッケージは日本国内のミラーから取得し、reflectorが週1回、速い順に並べ直す
+- **Flatpak対応**: Flathubが登録済みで、Discoverからアプリを探してインストールできる
 - **素のArch Linux**: パッケージはArch公式リポジトリをそのまま使うので、Archの資料やパッケージがそのまま使える
 
 ## 動作環境
@@ -74,6 +77,7 @@ Server = https://github.com/marimo-linux/marimo/releases/download/repo-$arch
 |---|---|
 | `marimo-release` | os-release、ロゴ、初回ログイン時の設定 |
 | `marimo-keyring` | リポジトリ署名用の公開鍵 |
+| `marimo-update-notifier` | アップデートの通知と「システムを更新」 |
 | `calamares` | インストーラー(ライブ環境のみ。インストール後は削除される) |
 | `ckbcomp` | Calamaresが使うキーボード設定ツール |
 
