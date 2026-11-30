@@ -1,7 +1,7 @@
 # Marimo Linux のブランディング（OS 名・ロゴ・初回ログイン設定）
 pkgname=marimo-release
 pkgver=2026.11.30
-pkgrel=3
+pkgrel=4
 pkgdesc="Marimo Linux branding: os-release, logo and Plasma first-login setup"
 arch=('any')
 license=('MIT')
@@ -13,8 +13,12 @@ source=('os-release'
         'marimo-logo.svg'
         'marimo-plasma-setup'
         'marimo-plasma-setup.desktop'
-        '64-marimo-cjk-ja.conf')
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+        '64-marimo-cjk-ja.conf'
+        'wallpaper-Marimo-1920x1080.jpg'
+        'wallpaper-Marimo-3840x2160.jpg'
+        'wallpaper-Marimo-Geometric-1920x1080.jpg'
+        'wallpaper-Marimo-Geometric-3840x2160.jpg')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 build() {
   for s in 16 22 24 32 48 64 128 256; do
@@ -36,6 +40,14 @@ package() {
   install -Dm644 64-marimo-cjk-ja.conf "$pkgdir/usr/share/fontconfig/conf.avail/64-marimo-cjk-ja.conf"
   install -d "$pkgdir/usr/share/fontconfig/conf.default"
   ln -s ../conf.avail/64-marimo-cjk-ja.conf "$pkgdir/usr/share/fontconfig/conf.default/64-marimo-cjk-ja.conf"
+
+  for w in Marimo Marimo-Geometric; do
+    d="$pkgdir/usr/share/wallpapers/$w"
+    install -Dm644 "wallpaper-$w-1920x1080.jpg" "$d/contents/images/1920x1080.jpg"
+    install -Dm644 "wallpaper-$w-3840x2160.jpg" "$d/contents/images/3840x2160.jpg"
+    printf '{"KPlugin":{"Id":"%s","Name":"%s","Authors":[{"Name":"Marimo Linux"}],"License":"MIT"}}\n' "$w" "${w/-/ }" > "$d/metadata.json"
+    chmod 644 "$d/metadata.json"
+  done
 
   install -Dm755 marimo-plasma-setup         "$pkgdir/usr/bin/marimo-plasma-setup"
   install -Dm644 marimo-plasma-setup.desktop "$pkgdir/etc/xdg/autostart/marimo-plasma-setup.desktop"

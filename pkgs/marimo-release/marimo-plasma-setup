@@ -3,7 +3,7 @@
 marker="${XDG_CONFIG_HOME:-$HOME/.config}/marimo-plasma-setup.done"
 [ -e "$marker" ] && exit 0
 
-# Kickoff（アプリケーションメニュー）のアイコンを Marimo ロゴにする。
+# Kickoff（アプリケーションメニュー）のアイコンを Marimo ロゴにし、壁紙を Marimo にする。
 # ログイン直後はパネルがまだ作られていないので、Kickoff が見つかるまで再試行する
 # （見つからないときは throw して busctl を失敗させる）。
 js='var n = 0;
@@ -14,6 +14,11 @@ panels().forEach(function (p) {
     w.reloadConfig();
     n++;
   });
+});
+desktops().forEach(function (d) {
+  d.wallpaperPlugin = "org.kde.image";
+  d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
+  d.writeConfig("Image", "file:///usr/share/wallpapers/Marimo");
 });
 if (n === 0) { throw new Error("kickoff not ready"); }'
 
