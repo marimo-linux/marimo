@@ -47,7 +47,18 @@ PRESET
 
 echo "==> pacman の鍵束を初期化"
 pacman-key --init
-pacman-key --populate archlinux
+pacman-key --populate archlinux marimo
+
+echo "==> [marimo] リポジトリを登録"
+if ! grep -q '^\[marimo\]' /etc/pacman.conf; then
+  cat >> /etc/pacman.conf <<'REPO'
+
+# Marimo Linux 独自パッケージ（marimo-release, marimo-keyring など）
+[marimo]
+SigLevel = Required
+Server = https://github.com/marimo-linux/marimo/releases/download/repo-$arch
+REPO
+fi
 
 # このスクリプト自身も不要なので削除
 rm -rf /usr/local/lib/marimo-installer

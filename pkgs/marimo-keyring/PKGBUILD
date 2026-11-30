@@ -1,0 +1,15 @@
+# Marimo Linux の [marimo] リポジトリ署名鍵
+pkgname=marimo-keyring
+pkgver=2026.11.30
+pkgrel=1
+pkgdesc="Marimo Linux PGP keyring for the [marimo] repository"
+arch=('any')
+license=('MIT')
+depends=('pacman')
+install=marimo-keyring.install
+source=('marimo.gpg' 'marimo-trusted' 'marimo-revoked')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm644 -t "$pkgdir/usr/share/pacman/keyrings/" marimo.gpg marimo-trusted marimo-revoked
+}

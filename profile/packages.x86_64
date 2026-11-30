@@ -160,6 +160,7 @@ noto-fonts-cjk
 noto-fonts-emoji
 
 # ===== Marimo: インストーラ / ブランディング ([marimo] リポジトリ) =====
+marimo-keyring
 marimo-release
 calamares
 os-prober

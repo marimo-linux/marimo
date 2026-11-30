@@ -13,9 +13,13 @@ docker run --rm --privileged \
   -v "$PWD/profile":/profile:ro \
   -v "$OUT_DIR":/out \
   -v "$PWD/repo":/repo:ro \
+  -v "$PWD/pkgs/marimo-keyring":/marimo-keyring:ro \
   -v marimo-pacman-cache:/var/cache/pacman/pkg \
   archlinux:latest bash -euc "
     pacman -Syu --noconfirm --needed archiso
+    # 署名済みの [marimo] パッケージを検証できるよう鍵を登録
+    pacman-key --add /marimo-keyring/marimo.gpg
+    pacman-key --lsign-key \$(cut -d: -f1 /marimo-keyring/marimo-trusted)
     mkarchiso -v -w '$WORK_DIR' -o /out /profile
     chown -R $(id -u):$(id -g) /out
   "

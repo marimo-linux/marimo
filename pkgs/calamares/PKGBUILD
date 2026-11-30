@@ -13,6 +13,7 @@ depends=(
   'python' 'ckbcomp' 'rsync' 'squashfs-tools' 'grub' 'efibootmgr' 'os-prober'
   'polkit' 'gptfdisk' 'dosfstools' 'e2fsprogs' 'btrfs-progs'
 )
+options=('!debug')
 makedepends=('extra-cmake-modules' 'libglvnd' 'ninja' 'qt6-tools' 'qt6-translations' 'python')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
 sha256sums=('733bbbb00dc9f84874bd5c22960952f317ea2537565431179fa2152b2fbfdccc')

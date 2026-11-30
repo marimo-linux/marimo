@@ -1,0 +1,11 @@
+# pacman の鍵束が初期化済みなら Marimo の鍵を取り込む
+# （未初期化の場合は pacman-key --init 後の --populate で取り込まれる）
+post_install() {
+  if [ -f /etc/pacman.d/gnupg/pubring.gpg ] || [ -f /etc/pacman.d/gnupg/pubring.kbx ]; then
+    pacman-key --populate marimo >/dev/null 2>&1 || true
+  fi
+}
+
+post_upgrade() {
+  post_install
+}
