@@ -35,6 +35,7 @@ docker run --rm \
   archlinux:latest bash -euc '
     pacman -Syu --noconfirm --needed base-devel >/dev/null
     # 署名済みの [marimo] パッケージを依存解決で検証できるよう鍵を登録
+    pacman-key --init >/dev/null 2>&1
     pacman-key --add /marimo-keyring/marimo.gpg >/dev/null 2>&1
     pacman-key --lsign-key "$SIGN_KEY" >/dev/null 2>&1
     useradd -m builder

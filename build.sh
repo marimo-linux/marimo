@@ -18,6 +18,7 @@ docker run --rm --privileged \
   archlinux:latest bash -euc "
     pacman -Syu --noconfirm --needed archiso
     # 署名済みの [marimo] パッケージを検証できるよう鍵を登録
+    pacman-key --init
     pacman-key --add /marimo-keyring/marimo.gpg
     pacman-key --lsign-key \$(cut -d: -f1 /marimo-keyring/marimo-trusted)
     mkarchiso -v -w '$WORK_DIR' -o /out /profile
