@@ -11,6 +11,8 @@ rm -f /etc/sddm.conf.d/autologin.conf \
       /etc/polkit-1/rules.d/49-marimo-live.rules \
       /etc/tmpfiles.d/marimo-live.conf \
       /etc/udev/rules.d/90-marimo-live-hide-internal.rules \
+      /etc/systemd/system/marimo-live-gpu.service \
+      /etc/systemd/system/multi-user.target.wants/marimo-live-gpu.service \
       /etc/mkinitcpio.conf.d/archiso.conf \
       /etc/systemd/system/etc-pacman.d-gnupg.mount \
       /etc/systemd/journald.conf.d/volatile-storage.conf \

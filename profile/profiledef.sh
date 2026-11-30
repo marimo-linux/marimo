@@ -24,6 +24,7 @@ file_permissions=(
   ["/usr/local/bin/livecd-sound"]="0:0:755"
   ["/usr/local/lib/marimo-installer/postinstall.sh"]="0:0:755"
   ["/usr/local/lib/marimo-installer/nvidia.sh"]="0:0:755"
+  ["/usr/local/lib/marimo-installer/gpu-select.sh"]="0:0:755"
   ["/etc/sudoers.d"]="0:0:750"
   ["/etc/sudoers.d/10-marimo-live"]="0:0:440"
   ["/etc/gshadow"]="0:0:400"

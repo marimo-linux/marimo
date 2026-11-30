@@ -1,0 +1,11 @@
+[Unit]
+Description=Select GPU driver (NVIDIA or nouveau)
+After=systemd-udev-trigger.service
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/marimo-installer/gpu-select.sh
+
+[Install]
+WantedBy=multi-user.target

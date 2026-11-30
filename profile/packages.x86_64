@@ -121,6 +121,8 @@ wireplumber
 mesa
 vulkan-radeon
 vulkan-intel
+nvidia-open
+nvidia-utils
 
 # ===== Marimo: 日本語 =====
 fcitx5-im
