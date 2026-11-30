@@ -1,4 +1,4 @@
-# ISOをビルドしてCloudflare R2に公開し、READMEのダウンロードリンクを更新する
+# ISOをビルドしてCloudflare R2に公開する
 name: Publish ISO
 
 on:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: marimo-iso
@@ -61,20 +61,6 @@ jobs:
 
       - name: R2に公開
         run: ./publish-iso.sh
-
-      - name: READMEのダウンロードリンクを更新
-        run: |
-          v=$(ls -1t out/marimo-*-x86_64.iso | head -1 | sed -E 's/.*marimo-(.+)-x86_64\.iso$/\1/')
-          sed -i -E "s#iso/[0-9]{4}\.[0-9]{2}\.[0-9]{2}/#iso/$v/#g; s#marimo-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-x86_64#marimo-$v-x86_64#g" README.md
-          if git diff --quiet README.md; then
-            echo "READMEは最新です"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "docs: update ISO download links to $v" README.md
-          git pull --rebase origin master
-          git push origin HEAD:master
 
       - name: 秘密情報を削除
         if: always()

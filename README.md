@@ -47,17 +47,19 @@ Marimo Linuxは、Arch Linuxをベースに「インストールしてすぐ日�
 
 | ファイル | URL |
 |---|---|
-| ISOイメージ | https://dl.marimo.minittu.net/iso/2026.11.30/marimo-2026.11.30-x86_64.iso |
-| SHA256チェックサム | https://dl.marimo.minittu.net/iso/2026.11.30/marimo-2026.11.30-x86_64.iso.sha256 |
-| GPG署名 | https://dl.marimo.minittu.net/iso/2026.11.30/marimo-2026.11.30-x86_64.iso.sig |
+| ISOイメージ | https://dl.marimo.minittu.net/iso/latest/marimo-x86_64.iso |
+| SHA256チェックサム | https://dl.marimo.minittu.net/iso/latest/marimo-x86_64.iso.sha256 |
+| GPG署名 | https://dl.marimo.minittu.net/iso/latest/marimo-x86_64.iso.sig |
+
+上のURLは常に最新版を指します。版を指定したい場合は `latest.json` のURLを参照してください(直近の2版が残っています)。
 
 ダウンロードしたISOは、書き込む前に確認してください。
 
 ```sh
-sha256sum -c marimo-2026.11.30-x86_64.iso.sha256
+sha256sum -c marimo-x86_64.iso.sha256
 curl -fsSLO https://raw.githubusercontent.com/marimo-linux/marimo/master/pkgs/marimo-keyring/marimo.gpg
 gpg --import marimo.gpg
-gpg --verify marimo-2026.11.30-x86_64.iso.sig marimo-2026.11.30-x86_64.iso
+gpg --verify marimo-x86_64.iso.sig marimo-x86_64.iso
 ```
 
 署名鍵のフィンガープリントは `424A 3E2C 5973 4814 0377  2CF5 3C84 6F23 94D0 93C1` です。
@@ -114,7 +116,7 @@ ISOの公開(Cloudflare R2):
 
 ```sh
 ./build.sh
-./publish-iso.sh   # 署名・チェックサムを付けてR2に置き、latest.jsonを更新(最新3世代を保持)
+./publish-iso.sh   # 署名・チェックサムを付けてR2に置き、latest.jsonを更新(最新2世代と固定URLを保持)
 ```
 
 `publish-iso.sh` は `~/.config/marimo/r2.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`・`ISO_BASE_URL` を使います。
