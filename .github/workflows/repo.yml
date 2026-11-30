@@ -1,0 +1,93 @@
+# pkgs/ の変更を検知して [marimo] リポジトリをビルド・署名・公開する
+name: Publish [marimo] packages
+
+on:
+  push:
+    branches: [master]
+    paths: ['pkgs/**']
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'ビルドするパッケージ(空白区切り。空なら全部)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marimo-repo
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MARIMO_GNUPGHOME: ${{ runner.temp }}/gnupg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 対象パッケージを決める
+        id: pkgs
+        env:
+          INPUT_PACKAGES: ${{ github.event.inputs.packages }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          all=$(sed -nE 's/^ALL_PKGS=\((.*)\)/\1/p' build-repo.sh)
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            wanted="${INPUT_PACKAGES:-$all}"
+          else
+            wanted=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- pkgs/ | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          fi
+          # build-repo.sh の依存順に並べる
+          list=""
+          for p in $all; do
+            for w in $wanted; do [ "$p" = "$w" ] && list="$list $p"; done
+          done
+          list="${list# }"
+          [ -n "$list" ] || { echo "ビルド対象がありません"; }
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+          echo "対象: $list"
+
+      - name: 公開中のリポジトリを取得
+        if: steps.pkgs.outputs.list != ''
+        run: ./fetch-repo.sh
+
+      - name: バージョンが上がっているか確認
+        if: steps.pkgs.outputs.list != '' && github.event_name == 'push'
+        env:
+          LIST: ${{ steps.pkgs.outputs.list }}
+        run: |
+          for p in $LIST; do
+            v=$(bash -c "source pkgs/$p/PKGBUILD >/dev/null 2>&1; echo \"\${pkgname}-\${pkgver}-\${pkgrel}\"")
+            if ls repo/x86_64/"$v"-*.pkg.tar.zst >/dev/null 2>&1; then
+              echo "::error::$v は公開済みです。pkgs/$p/PKGBUILD の pkgver か pkgrel を上げてください"
+              exit 1
+            fi
+          done
+
+      - name: 署名鍵を読み込む
+        if: steps.pkgs.outputs.list != ''
+        env:
+          KEY: ${{ secrets.MARIMO_SIGNING_KEY }}
+        run: |
+          mkdir -m 700 -p "$MARIMO_GNUPGHOME"
+          printf '%s\n' "$KEY" | GNUPGHOME="$MARIMO_GNUPGHOME" gpg --batch --import
+
+      - name: ビルドして署名
+        if: steps.pkgs.outputs.list != ''
+        env:
+          LIST: ${{ steps.pkgs.outputs.list }}
+        run: ./build-repo.sh $LIST
+
+      - name: GitHub Releasesに公開
+        if: steps.pkgs.outputs.list != ''
+        run: ./publish-repo.sh
+
+      - name: 署名鍵を削除
+        if: always()
+        run: rm -rf "$MARIMO_GNUPGHOME"

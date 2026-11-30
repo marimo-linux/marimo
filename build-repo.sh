@@ -59,7 +59,7 @@ docker run --rm \
     done
 
     echo "==> 署名してリポジトリ DB を作り直す"
-    cp -r /gnupg /tmp/gnupg && chmod 700 /tmp/gnupg
+    mkdir -m 700 /tmp/gnupg && tar -C /gnupg --exclude="S.*" -cf - . | tar -C /tmp/gnupg -xf -  # gpg-agentのソケットは除く
     export GNUPGHOME=/tmp/gnupg
     cd /repo/x86_64
     rm -f *-debug-*.pkg.tar.zst* marimo.db* marimo.files*
