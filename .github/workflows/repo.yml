@@ -25,8 +25,10 @@ jobs:
     timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
-      MARIMO_GNUPGHOME: ${{ runner.temp }}/gnupg
     steps:
+      - name: 一時ディレクトリを設定
+        run: echo "MARIMO_GNUPGHOME=$RUNNER_TEMP/gnupg" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0

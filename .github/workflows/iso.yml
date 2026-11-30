@@ -19,9 +19,12 @@ jobs:
     timeout-minutes: 180
     env:
       GH_TOKEN: ${{ github.token }}
-      MARIMO_GNUPGHOME: ${{ runner.temp }}/gnupg
-      MARIMO_R2_ENV: ${{ runner.temp }}/r2.env
     steps:
+      - name: 一時ディレクトリを設定
+        run: |
+          echo "MARIMO_GNUPGHOME=$RUNNER_TEMP/gnupg" >> "$GITHUB_ENV"
+          echo "MARIMO_R2_ENV=$RUNNER_TEMP/r2.env" >> "$GITHUB_ENV"
+
       - name: ディスクを空ける
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
