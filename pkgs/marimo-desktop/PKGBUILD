@@ -1,0 +1,70 @@
+# Marimo Linuxのデスクトップ環境(インストーラーで選んだものを入れる)
+pkgbase=marimo-desktop
+pkgname=('marimo-desktop-plasma' 'marimo-desktop-gnome' 'marimo-desktop-hyprland')
+pkgver=2026.12.01
+pkgrel=4
+pkgdesc="Marimo Linux desktop environments"
+arch=('any')
+license=('MIT')
+source=('plasma-kwinrc' 'plasma-kxkbrc' 'plasma-localerc' 'plasma-sddm-theme.conf'
+        'gnome-dconf-profile' 'gnome-dconf-defaults' 'marimo-desktop-gnome.install'
+        'hypr-hyprland.lua' 'hypr-monitors.lua' 'hypr-env.lua' 'hypr-autostart.lua' 'hypr-input.lua' 'hypr-appearance.lua' 'hypr-keybinds.lua' 'hypr-rules.lua'
+        'noctalia.toml' 'kitty.conf' 'marimo-hyprland-setup')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+# xdg-terminal-execが使うターミナル
+_terminal_list() {
+  install -d "$pkgdir/etc/xdg"
+  echo "$2" > "$pkgdir/etc/xdg/$1-xdg-terminals.list"
+}
+
+package_marimo-desktop-plasma() {
+  pkgdesc="Marimo Linux: KDE Plasma desktop"
+  depends=('marimo-release' 'plasma-meta' 'sddm'
+           'konsole' 'dolphin' 'kate' 'ark' 'spectacle' 'gwenview' 'okular' 'kcalc')
+
+  install -Dm644 plasma-kwinrc   "$pkgdir/etc/skel/.config/kwinrc"
+  install -Dm644 plasma-kxkbrc   "$pkgdir/etc/skel/.config/kxkbrc"
+  install -Dm644 plasma-localerc "$pkgdir/etc/skel/.config/plasma-localerc"
+  install -Dm644 plasma-sddm-theme.conf "$pkgdir/etc/sddm.conf.d/10-marimo-theme.conf"
+  _terminal_list kde org.kde.konsole.desktop
+}
+
+package_marimo-desktop-gnome() {
+  pkgdesc="Marimo Linux: GNOME desktop"
+  depends=('marimo-release' 'dconf' 'gdm' 'gnome-shell' 'gnome-session' 'gnome-settings-daemon'
+           'gnome-control-center' 'gnome-keyring' 'gnome-backgrounds' 'gnome-software'
+           'gnome-console' 'gnome-text-editor' 'gnome-calculator' 'gnome-system-monitor'
+           'gnome-disk-utility' 'gnome-tweaks' 'nautilus' 'loupe' 'papers' 'showtime'
+           'file-roller' 'xdg-desktop-portal-gnome' 'xdg-user-dirs-gtk'
+           'gvfs' 'gvfs-mtp' 'gvfs-smb')
+  install=marimo-desktop-gnome.install
+
+  install -Dm644 gnome-dconf-profile  "$pkgdir/etc/dconf/profile/user"
+  install -Dm644 gnome-dconf-defaults "$pkgdir/etc/dconf/db/local.d/00-marimo"
+  _terminal_list gnome org.gnome.Console.desktop
+}
+
+package_marimo-desktop-hyprland() {
+  pkgdesc="Marimo Linux: Hyprland desktop"
+  depends=('marimo-release' 'hyprland' 'sddm' 'xdg-desktop-portal-hyprland' 'xdg-desktop-portal-gtk'
+           'hyprpolkitagent' 'noctalia' 'upower' 'power-profiles-daemon'
+           'kitty' 'thunar' 'thunar-archive-plugin' 'file-roller' 'gvfs' 'mousepad' 'ristretto' 'mpv'
+           'wl-clipboard' 'brightnessctl' 'pavucontrol' 'network-manager-applet'
+           'qt5-wayland' 'qt6-wayland' 'adwaita-fonts' 'xdg-user-dirs')
+
+  # 設定は役割ごとのファイルに分けて、新しいユーザーのホームにコピーする
+  for f in hyprland monitors env autostart input appearance keybinds rules; do
+    install -Dm644 "hypr-$f.lua" "$pkgdir/etc/skel/.config/hypr/$f.lua"
+  done
+  install -Dm644 noctalia.toml "$pkgdir/etc/skel/.config/noctalia/config.toml"
+  install -Dm644 kitty.conf "$pkgdir/etc/xdg/kitty/kitty.conf"
+  install -Dm755 marimo-hyprland-setup "$pkgdir/usr/bin/marimo-hyprland-setup"
+
+  # Noctaliaの壁紙フォルダ(marimo-releaseの壁紙を参照する)
+  install -d "$pkgdir/usr/share/marimo/wallpapers"
+  ln -s ../../wallpapers/Marimo/contents/images/3840x2160.jpg "$pkgdir/usr/share/marimo/wallpapers/Marimo.jpg"
+  ln -s ../../wallpapers/Marimo-Geometric/contents/images/3840x2160.jpg "$pkgdir/usr/share/marimo/wallpapers/Marimo-Geometric.jpg"
+
+  _terminal_list hyprland kitty.desktop
+}

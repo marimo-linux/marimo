@@ -16,7 +16,7 @@ if ! GNUPGHOME="$MARIMO_GNUPGHOME" gpg --list-secret-keys "$SIGN_KEY" >/dev/null
 fi
 
 # ビルド順（依存されるものを先に）
-ALL_PKGS=(ckbcomp calamares marimo-keyring marimo-release marimo-update-notifier)
+ALL_PKGS=(ckbcomp calamares marimo-keyring marimo-release marimo-update-notifier marimo-desktop)
 PKGS=("${@:-${ALL_PKGS[@]}}")
 
 mkdir -p repo/x86_64

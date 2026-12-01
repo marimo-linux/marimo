@@ -1,0 +1,28 @@
+# Marimo Linux: Noctaliaの既定設定(全項目の一覧は`noctalia config export full`で確認できる)
+# この設定は新しく作ったユーザーの~/.config/noctalia/config.tomlにコピーされる。
+# 設定画面(Super+I)で変えた内容は別のファイルに保存され、こちらより優先される
+
+[shell]
+# 初回起動のセットアップウィザードは出さない
+setup_wizard_enabled = false
+
+[theme]
+# 壁紙(Marimo)の色から配色を作る
+source = "wallpaper"
+
+[theme.templates]
+# kittyやGTKなどのアプリの設定ファイルは書き換えない
+enable_builtin_templates = false
+enable_community_templates = false
+
+[wallpaper]
+directory = "/usr/share/marimo/wallpapers"
+
+# 10分でロック、11分で画面を消す
+[idle.behavior.lock]
+enabled = true
+timeout = 600.0
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 660.0

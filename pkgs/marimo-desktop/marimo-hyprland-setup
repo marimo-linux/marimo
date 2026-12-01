@@ -1,0 +1,17 @@
+#!/bin/sh
+# Marimo: Hyprlandの初回ログイン時に壁紙をMarimoにする(一度だけ実行)
+marker="${XDG_STATE_HOME:-$HOME/.local/state}/marimo-hyprland-setup.done"
+[ -e "$marker" ] && exit 0
+
+# Noctaliaが起動するまで再試行する
+i=0
+while [ "$i" -lt 30 ]; do
+    if noctalia msg wallpaper-set /usr/share/marimo/wallpapers/Marimo.jpg >/dev/null 2>&1; then
+        mkdir -p "$(dirname "$marker")"
+        touch "$marker"
+        exit 0
+    fi
+    i=$((i + 1))
+    sleep 1
+done
+exit 1

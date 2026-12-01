@@ -96,19 +96,11 @@ xdg-utils
 xfsprogs
 zsh
 
-# ===== Marimo: デスクトップ (KDE Plasma) =====
-plasma-meta
-sddm
+# ===== Marimo: デスクトップ =====
+# KDE Plasma本体はmarimo-desktop-plasmaの依存として入れる。
+# 依存として入れておくと、インストール時にほかのデスクトップを選んだときpacman -Rnsでまとめて外せる。
 xorg-server
 xorg-xwayland
-konsole
-dolphin
-kate
-ark
-spectacle
-gwenview
-okular
-kcalc
 firefox
 firefox-i18n-ja
 networkmanager
@@ -155,6 +147,7 @@ noto-fonts-emoji
 marimo-keyring
 marimo-release
 marimo-update-notifier
+marimo-desktop-plasma
 flatpak
 calamares
 os-prober
