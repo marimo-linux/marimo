@@ -1,9 +1,10 @@
 # Based on the AUR package "calamares".
 # Marimo: Python ジョブモジュール (unpackfs, bootloader など) を確実に有効にするため
 #         python を makedepends/depends に追加し、インストール処理に必要なツールを依存に加えている。
+#         デスクトップ環境の選択画面にpackagechooserを使う。
 pkgname=calamares
 pkgver=3.4.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Distribution-independent installer framework"
 url="https://codeberg.org/Calamares/calamares"
 license=("GPL-3.0-or-later")
@@ -21,7 +22,7 @@ sha256sums=('733bbbb00dc9f84874bd5c22960952f317ea2537565431179fa2152b2fbfdccc')
 build() {
   local _skip_modules=(
     dracut dracutlukscfg dummycpp dummyprocess dummypython dummypythonqt
-    initramfs initramfscfg interactiveterminal packagechooser packagechooserq
+    initramfs initramfscfg interactiveterminal packagechooserq
     services-openrc
   )
   cmake -B build -S "$srcdir/$pkgname-$pkgver" -G Ninja \
@@ -42,6 +43,7 @@ check() {
   # Python モジュールが本当にビルドされたか確認する
   test -f build/src/modules/unpackfs/module.desc
   test -f build/src/modules/bootloader/main.py
+  test -f build/src/modules/packagechooser/module.desc
 }
 
 package() {
