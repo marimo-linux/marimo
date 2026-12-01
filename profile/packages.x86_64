@@ -124,6 +124,26 @@ vulkan-intel
 nvidia-open
 nvidia-utils
 
+# ===== Marimo: ハードウェア動画デコード (VA-API) =====
+# AMD は mesa が VA-API を提供する
+libva-utils
+intel-media-driver
+libva-intel-driver
+libva-nvidia-driver
+
+# ===== Marimo: マルチメディア / 日常利用 =====
+ffmpeg
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+gst-libav
+power-profiles-daemon
+zram-generator
+pacman-contrib
+ntfs-3g
+cups
+cups-pdf
+
 # ===== Marimo: 日本語 =====
 fcitx5-im
 fcitx5-mozc

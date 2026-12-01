@@ -12,5 +12,5 @@ fi
 echo "==> NVIDIA GPU(Turing以降)なし。ドライバーを削除"
 rm -f "$ROOT/etc/modprobe.d/marimo-nvidia.conf"
 pacman -Rns --noconfirm --root "$ROOT" --dbpath "$ROOT/var/lib/pacman" --config "$ROOT/etc/pacman.conf" \
-  nvidia-open nvidia-utils || echo "削除に失敗しました。続行します"
+  nvidia-open nvidia-utils libva-nvidia-driver || echo "削除に失敗しました。続行します"
 exit 0
