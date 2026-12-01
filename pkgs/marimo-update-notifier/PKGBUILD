@@ -1,11 +1,11 @@
 # Marimo Linux のアップデート通知
 pkgname=marimo-update-notifier
 pkgver=2026.11.30
-pkgrel=3
+pkgrel=4
 pkgdesc="Marimo Linux: notify available pacman updates and update with one click"
 arch=('any')
 license=('MIT')
-depends=('bash' 'pacman-contrib' 'fakeroot' 'libnotify' 'konsole' 'sudo')
+depends=('bash' 'pacman-contrib' 'fakeroot' 'libnotify' 'xdg-terminal-exec' 'sudo')
 optdepends=('flatpak: update Flatpak apps too')
 install=marimo-update-notifier.install
 source=('marimo-update-check' 'marimo-update'

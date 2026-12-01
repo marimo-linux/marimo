@@ -17,5 +17,5 @@ echo "$n" > "$state/notified"
 action=$(notify-send -a "Marimo Linux" -i system-software-update -w -t 0 \
   -A "update=今すぐ更新" \
   "アップデートがあります" "${n}件のパッケージを更新できます。")
-[ "$action" = update ] && exec konsole -e /usr/bin/marimo-update
+[ "$action" = update ] && exec xdg-terminal-exec /usr/bin/marimo-update
 exit 0
